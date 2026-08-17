@@ -4,9 +4,11 @@ const {createUser, getUsers, getUserById, updateUser, deleteUser, getProfile} = 
 
 const authMiddleware = require("../middleware/authMiddleware");
 const router  = express.Router();
+const validate = require("../middleware/validationMiddleware");
+const { createUserSchema } = require("../validations/userValidation");
 
 
-router.post("/", createUser);
+router.post("/", validate(createUserSchema), createUser);
 
 router.get("/", authMiddleware,getUsers);
 
